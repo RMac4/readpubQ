@@ -1,0 +1,61 @@
+---
+title: "readpubQ"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{readpubQ}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+
+library("readpubQ")
+```
+
+## Overview
+
+Qualifications Scotland [publish official statistics and other information](https://www.sqa.org.uk/sqa/48269.html) on a regular basis. In line with the [Code of Practice for Statistics](https://code.statisticsauthority.gov.uk/), a rolling 12-month [publication schedule](https://www.sqa.org.uk/sqa/48513.html) is available, with an exact date of publication provided at least four weeks in advance of publication. Further information is [available on the Qualifications Scotland website.](https://www.sqa.org.uk/sqa/92537.html)
+
+This `readpubQ` package contains a collection of R functions that read the published Microsoft Excel tables directly into R for further processing and analysis.
+
+## Loading a workbook with `load_workbook()`
+
+`load_workbook()` allows you to load a published Qualifications Scotland Microsoft Excel workbook into the R environment as a openxlsx2 workbook object. The first argument is the workbook document name. The second argument is a file path to where the workbook is stored (this is defaulted to the web page). For example, we can load the 2025 Attainment Statistics workbook with:
+
+```{r }
+wb <- load_workbook("attainment-statistics-2025.xlsx")
+
+```
+
+## Checking the contents with `view_contents()`
+
+You can view the worksheets contained within the workbook by using the `view_contents()` workbook on a workbook object. For example, to see the worksheets contained within the loaded Attainment Statistics workbook object we can do:
+
+```{r }
+wb |> view_contents()
+
+```
+
+## Extracting the notes with `extract_notes()`
+
+You can extract the publications notes contained within the 'Notes' worksheet by using `extract_notes()`. The only argument requires an openxlsx2 object created using `load_workbook()`. Data is extracted as a tibble.
+
+```{r }
+notes <- wb |> extract_notes()
+notes[1:4,]
+
+```
+
+## Extracting the tables with `extract_tables()`
+
+You can extract the tables contained within the worksheet by using `extract_tables()`. The first argument is an openxlsx2 workbook object created by `load_workbook()`. The second argument is a logical argument to determine if the numerical columns and any shorthand should be converted to numbers or retained as is loaded. Data is extracted as a list with each element the data from one fo the worksheets. Data is extracted as a tibble.
+
+```{r }
+tables <- wb |> extract_tables()
+names(tables)
+
+```

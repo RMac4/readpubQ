@@ -1,0 +1,31 @@
+Type: Package
+Package: readpubQ
+Title: Read Qualification Scotland statistical publications
+Version: 0.0.0.9000
+Authors@R: 
+    person(
+    given = "Data and Analytics Team",
+    email = "data.analytics@qualifications.gov.scot",
+    role = c("aut", "cre", "cph"))
+Description: Reads the data from Qualifications Scotland statistical publication 
+    Microsoft Excel workbook files.
+License: file LICENSE
+Depends:
+    R (>= 4.2.0)
+Imports:
+    cli (>= 3.6.0),
+    dplyr (>= 1.1.1),
+    httr2 (>= 1.2.0),
+    openxlsx2 (>= 1.25.0),
+    purrr (>= 1.2.0),
+    stringr (>= 1.5.0),
+    tibble (>= 3.3.0)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Suggests: 
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
