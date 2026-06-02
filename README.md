@@ -39,3 +39,4 @@ The following R packages are required to be installed:
 - openxlsx2
 - purrr
 - stringr
+- tibble
