@@ -1,7 +1,7 @@
 Type: Package
 Package: readpubQ
 Title: Read Qualification Scotland statistical publications
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: 
     person(
     given = "Data and Analytics Team",
@@ -9,7 +9,7 @@ Authors@R:
     role = c("aut", "cre", "cph"))
 Description: Reads the data from Qualifications Scotland statistical publication 
     Microsoft Excel workbook files.
-License: file LICENSE
+License: MIT + file LICENSE
 Depends:
     R (>= 4.2.0)
 Imports:
